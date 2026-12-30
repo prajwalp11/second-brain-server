@@ -38,6 +38,12 @@ public class PushController {
         return ResponseEntity.ok().build();
     }
 
+    /** Current per-type notification toggles (all enabled when never set). */
+    @GetMapping("/prefs")
+    public ResponseEntity<PushPrefs> getPrefs(@CurrentUser UUID userId) {
+        return ResponseEntity.ok(pushService.getPrefs(userId));
+    }
+
     /** Update per-type notification toggles. */
     @PutMapping("/prefs")
     public ResponseEntity<Void> updatePrefs(@RequestBody PushPrefs prefs, @CurrentUser UUID userId) {

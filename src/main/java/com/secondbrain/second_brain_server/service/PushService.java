@@ -88,6 +88,13 @@ public class PushService {
         });
     }
 
+    @Transactional(readOnly = true)
+    public PushPrefs getPrefs(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", userId));
+        return parsePrefs(user.getPushPrefs());
+    }
+
     @Transactional
     public void updatePrefs(UUID userId, PushPrefs prefs) {
         User user = userRepository.findById(userId)
